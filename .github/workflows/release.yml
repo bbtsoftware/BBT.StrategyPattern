@@ -55,4 +55,8 @@ jobs:
         run: dotnet pack -c $BUILD_CONFIG -p:PackageVersion=$BUILD_VERSION
 
       - name: Publish NuGet
-        run: nuget push ./BBT.StrategyPattern/bin/Release/BBT.StrategyPattern.$BUILD_VERSION.nupkg -Source 'https://api.nuget.org/v3/index.json' -ApiKey ${{secrets.NUGETORG}}
+        run: >
+          dotnet nuget push ./BBT.StrategyPattern/bin/Release/BBT.StrategyPattern.$BUILD_VERSION.nupkg
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ secrets.NUGETORG }}
+          --skip-duplicate
